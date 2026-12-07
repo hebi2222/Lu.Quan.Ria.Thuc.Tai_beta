@@ -1,3 +1,4 @@
+
 # Lữ Quán Rìa Thực Tại · Phiên bản web
 
 Chọn **V1 · Khám phá ký ức** để đi qua các căn phòng bằng WASD, phím mũi tên hoặc nút cảm ứng. Nhấn E hoặc nhấp vào vật thể ở gần để tương tác.
@@ -23,3 +24,6 @@ node serve.mjs
 ```
 
 Màn hình mở game dùng tranh sảnh của dự án. Toàn bộ logic hai chế độ tiếp tục chạy trong Godot Web. WebAssembly được nén và gói tài nguyên được chia thành nhiều tệp để tương thích với giới hạn kích thước tệp của hosting.
+
+# Lữ Quán Rìa Thực Tại_beta
+
