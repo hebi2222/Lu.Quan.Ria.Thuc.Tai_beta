@@ -110,11 +110,13 @@ button:focus-visible { outline: 2px solid #fbe4aa; outline-offset: 4px; }
 progress { width: min(19rem, 100%); accent-color: #ebc079; }
 
 .game-view {
+	position: relative;
 	flex: 1;
 	display: grid;
 	place-content: center;
 	justify-items: center;
 	min-height: 0;
+	overflow: hidden;
 	background: #0b0809;
 }
 
@@ -194,6 +196,9 @@ kbd { padding: .08rem .25rem; border: 1px solid #8a6a50; border-radius: 3px; }
 	[data-screen="game"] .game-footer { display: none; }
 	[data-screen="game"] .game-header { height: 3.25rem; }
 	#canvas { width: min(100vw, calc((100dvh - 3.25rem) * 16 / 9)); }
+}
+
+@media (any-pointer: coarse) and (orientation: landscape) {
 	.touch-controls { position: absolute; inset: auto 0 0; pointer-events: none; }
 	.touch-controls button { pointer-events: auto; }
 }
