@@ -1,0 +1,26 @@
+{
+  "index.wasm": {
+    "type": "application/wasm",
+    "gzip": true,
+    "parts": [
+      {
+        "path": "index.wasm.1.bin",
+        "size": 9469248
+      }
+    ]
+  },
+  "index.pck": {
+    "type": "application/octet-stream",
+    "gzip": false,
+    "parts": [
+      {
+        "path": "index.pck.1.bin",
+        "size": 20971520
+      },
+      {
+        "path": "index.pck.2.bin",
+        "size": 14790836
+      }
+    ]
+  }
+}

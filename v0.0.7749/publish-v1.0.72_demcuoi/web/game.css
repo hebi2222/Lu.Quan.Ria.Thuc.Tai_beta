@@ -1,0 +1,204 @@
+:root {
+	color-scheme: dark;
+	font: 16px/1.5 system-ui, sans-serif;
+	color: #f7ebd7;
+	background: #120e10;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; }
+button { font: inherit; cursor: pointer; }
+button:focus-visible { outline: 2px solid #fbe4aa; outline-offset: 4px; }
+
+#game-shell {
+	position: relative;
+	isolation: isolate;
+	display: flex;
+	flex-direction: column;
+	min-height: 100dvh;
+	width: 100%;
+	overflow: hidden;
+	background: #120e10;
+}
+
+#game-shell[data-screen="intro"]::before {
+	content: "";
+	position: absolute;
+	z-index: -1;
+	inset: 0;
+	background:
+		linear-gradient(90deg, #100c0eee 0%, #160e10d9 26%, #170f1155 54%, #170f1122 100%),
+		linear-gradient(0deg, #120e10 0%, transparent 27%, transparent 82%, #120e10b3 100%),
+		url("sanh-chinh.png") center 55% / cover;
+}
+
+.game-header, .game-footer {
+	z-index: 1;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 1rem;
+	padding-inline: clamp(1rem, 5vw, 5rem);
+}
+
+.game-header { padding-block: .9rem; }
+[data-screen="game"] { height: 100dvh; }
+[data-screen="game"] .game-header { height: 3.75rem; flex: none; }
+[data-screen="game"] .game-footer { height: 2.25rem; flex: none; }
+.game-footer {
+	padding-block: .65rem;
+	color: #cbbba5;
+	font-size: .81rem;
+	letter-spacing: .04em;
+}
+
+.wordmark {
+	color: #f3d394;
+	font: 700 clamp(1rem, 2vw, 1.3rem)/1.15 Georgia, "Times New Roman", serif;
+}
+
+.tools { display: flex; gap: .55rem; flex-shrink: 0; }
+.quiet {
+	padding: .55rem .85rem;
+	border: 1px solid #8a6a50;
+	border-radius: 4px;
+	background: #1d1719de;
+	color: #f7ebd7;
+	font-size: .875rem;
+}
+
+.quiet:hover { background: #3b2b26; }
+#intro {
+	flex: 1;
+	display: flex;
+	align-items: center;
+	padding: clamp(3rem, 9vh, 8rem) clamp(1rem, 8vw, 9rem);
+}
+
+.hero-copy { max-width: 40rem; }
+.hero-copy h1 {
+	margin: 0 0 1.2rem;
+	color: #f8dfae;
+	font: 700 clamp(3.2rem, 7.6vw, 7.3rem)/.98 Georgia, "Times New Roman", serif;
+	letter-spacing: -.05em;
+	text-shadow: 0 4px 36px #0c0808;
+}
+
+.hero-copy p {
+	max-width: 34rem;
+	margin: 0 0 1.85rem;
+	color: #f2dfc7;
+	font-size: clamp(1rem, 1.6vw, 1.24rem);
+	line-height: 1.65;
+}
+
+.play-button {
+	min-height: 3.25rem;
+	padding: .7rem 1.85rem;
+	border: 1px solid #ffe5aa;
+	border-radius: 4px;
+	background: #ebc079;
+	color: #24170f;
+	font-weight: 750;
+	box-shadow: 0 6px 22px #090606a8;
+}
+
+.play-button:hover { background: #ffe0a3; }
+.play-button:disabled { opacity: .8; cursor: progress; }
+.hero-copy .load-message { margin: 1rem 0 .3rem; font-size: .92rem; }
+progress { width: min(19rem, 100%); accent-color: #ebc079; }
+
+.game-view {
+	position: relative;
+	flex: 1;
+	display: grid;
+	place-content: center;
+	justify-items: center;
+	min-height: 0;
+	overflow: hidden;
+	background: #0b0809;
+}
+
+#canvas {
+	display: block;
+	width: min(100vw, calc((100dvh - 6rem) * 16 / 9));
+	height: auto;
+	background: #0b0809;
+	touch-action: none;
+}
+
+#canvas:focus { outline: none; }
+.touch-controls, .rotate-hint { display: none; }
+.touch-controls { touch-action: none; user-select: none; }
+.direction-pad {
+	display: grid;
+	grid-template-columns: repeat(3, 2.75rem);
+	gap: .25rem;
+}
+.north { grid-area: 1 / 2; }
+.west { grid-area: 2 / 1; }
+.south { grid-area: 2 / 2; }
+.east { grid-area: 2 / 3; }
+.touch-controls button {
+	min-height: 2.75rem;
+	border: 1px solid #c09259;
+	border-radius: 4px;
+	background: #241b1ae8;
+	color: #fbe4b8;
+}
+.touch-controls button.is-held { background: #efc480; color: #1d1310; }
+.touch-controls .interact { padding-inline: .8rem; }
+
+dialog {
+	width: min(32rem, calc(100% - 2rem));
+	max-height: 90dvh;
+	padding: 1.4rem;
+	border: 1px solid #99774d;
+	border-radius: 5px;
+	color: #f7ebd7;
+	background: #231a1b;
+}
+dialog::backdrop { background: #09070bc9; }
+dialog h2 { margin: 0 0 1rem; color: #f3d394; font-family: Georgia, serif; }
+dialog h3 { margin: 1rem 0 .3rem; font-size: 1rem; }
+dialog p { margin: 0 0 .6rem; }
+.close-help { float: right; }
+kbd { padding: .08rem .25rem; border: 1px solid #8a6a50; border-radius: 3px; }
+
+@media (max-width: 42rem) {
+	.game-header, .game-footer { padding-inline: 1rem; }
+	#game-shell[data-screen="intro"]::before {
+		background:
+			linear-gradient(0deg, #120e10 0%, #120e10ce 35%, #120e1038 76%, #120e10bd 100%),
+			url("sanh-chinh.png") 58% 50% / cover;
+	}
+	#intro { align-items: end; padding-bottom: clamp(2.5rem, 12vh, 6rem); }
+	.tools .quiet { padding-inline: .55rem; }
+}
+
+@media (any-pointer: coarse) {
+	[data-mode="explore"] .touch-controls {
+		display: flex;
+		justify-content: space-between;
+		align-items: end;
+		gap: .75rem;
+		padding: .75rem;
+		width: 100%;
+	}
+}
+
+@media (pointer: coarse) and (orientation: portrait) {
+	.rotate-hint { display: block; color: #d7c4a8; font-size: .875rem; margin: .55rem; }
+}
+
+@media (pointer: coarse) and (orientation: landscape) {
+	[data-screen="game"] .game-footer { display: none; }
+	[data-screen="game"] .game-header { height: 3.25rem; }
+	#canvas { width: min(100vw, calc((100dvh - 3.25rem) * 16 / 9)); }
+}
+
+@media (any-pointer: coarse) and (orientation: landscape) {
+	.touch-controls { position: absolute; inset: auto 0 0; pointer-events: none; }
+	.touch-controls button { pointer-events: auto; }
+}
