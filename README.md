@@ -1,5 +1,5 @@
 
-# Lữ Quán Rìa Thực Tại · Phiên bản web
+# Lữ Quán Rìa Thực Tại · v0.0.7749
 
 Chọn **V1 · Khám phá ký ức** để đi qua các căn phòng bằng WASD, phím mũi tên hoặc nút cảm ứng. Nhấn E hoặc nhấp vào vật thể ở gần để tương tác.
 
