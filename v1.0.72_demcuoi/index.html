@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="vi">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+	<meta name="theme-color" content="#081314">
+	<meta name="description" content="Một đêm ở lữ quán giữa hai thế giới. Dẫn Diệp Tĩnh qua những ngã rẽ và khám phá bảy kết cục.">
+	<title>Lữ Quán Rìa Thực Tại · Đêm Cuối</title>
+	<link rel="preload" href="assets/inn.webp" as="image">
+	<link rel="stylesheet" href="style.css">
+	<script defer src="story.js"></script>
+	<script defer src="engine.js"></script>
+	<script defer src="game.js"></script>
+</head>
+<body data-view="cover">
+	<div class="backdrop" aria-hidden="true"><img id="backdrop" src="assets/inn.webp" alt="" fetchpriority="high"></div>
+	<a class="skip" href="#main">Đến nội dung game</a>
+	<header class="bar">
+		<button class="wordmark" type="button" id="home" aria-label="Về màn hình mở đầu">
+			<span class="mark" aria-hidden="true"><i></i></span>
+			<span><strong>Lữ Quán</strong><small>Rìa Thực Tại</small></span>
+		</button>
+		<nav class="nav" aria-label="Công cụ">
+			<button type="button" class="nav-button" id="collection" aria-haspopup="dialog">
+				<span class="diamond" aria-hidden="true"></span><span>Kết cục</span><span class="nav-count" id="nav-count">0/7</span>
+			</button>
+			<button type="button" class="nav-button sound" id="sound" aria-pressed="false" aria-label="Âm thanh" title="Âm thanh">
+				<span class="sound-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span id="sound-label">Âm thanh tắt</span>
+			</button>
+		</nav>
+	</header>
+
+	<main id="main" class="main">
+		<section id="cover" class="cover" aria-labelledby="cover-title">
+			<div class="cover-inner">
+				<div class="kicker"><span class="kicker-line"></span>Truyện tương tác</div>
+				<h1 id="cover-title">Lữ Quán<br><em>Rìa Thực Tại</em></h1>
+				<p class="cover-subtitle">Đêm cuối trước bình minh</p>
+				<p class="cover-copy">Giữa hai thế giới có một lữ quán giữ hộ ký ức. Khi chuông cuối ngân lên, Diệp Tĩnh phải chọn ai đi tiếp và điều gì sẽ ở lại cùng anh.</p>
+				<div class="cover-actions">
+					<button id="play" class="button primary" type="button">Bước vào lữ quán</button>
+					<button id="new-cover" class="button quiet" type="button" hidden>Đêm mới</button>
+					<button id="cover-collection" class="button quiet" type="button">Sổ kết cục</button>
+				</div>
+				<p id="resume-summary" class="resume-summary" hidden></p>
+			</div>
+		</section>
+
+		<div id="play-view" class="play-view" hidden>
+			<div class="game-top">
+				<ol class="chapter-steps" id="chapters" aria-label="Tiến độ chương"></ol>
+				<button type="button" class="button ghost journal-button" id="open-journal" aria-haspopup="dialog">Nhật ký</button>
+			</div>
+			<div class="scene-layout">
+				<section class="story-panel" id="story-panel" aria-labelledby="scene-title">
+					<p class="kicker scene-label" id="scene-place"></p>
+					<h1 id="scene-title" tabindex="-1"></h1>
+					<div class="story-text" id="scene-text"></div>
+					<div id="choices" class="choices" aria-label="Lựa chọn"></div>
+					<div id="ending-actions" class="ending-actions" hidden>
+						<button class="button primary" type="button" id="replay">Bắt đầu đêm mới</button>
+						<button class="button quiet" type="button" id="return-bell">Về ngã rẽ cuối</button>
+						<button class="button quiet" type="button" id="ending-collection">Xem sổ kết cục</button>
+					</div>
+				</section>
+				<aside class="field-notes" aria-labelledby="inventory-heading">
+					<div class="note-top"><span class="diamond" aria-hidden="true"></span><h2 id="inventory-heading">Dấu vết</h2></div>
+					<div id="inventory" class="inventory"></div>
+					<hr>
+					<p class="current-journal" id="latest-choice"></p>
+					<button class="button ghost undo" id="undo" type="button">Lùi một bước</button>
+				</aside>
+			</div>
+		</div>
+	</main>
+
+	<footer class="footer">
+		<div class="edition">Lữ Quán Rìa Thực Tại <span></span> Đêm Cuối</div>
+		<p id="footer-tip">3 chương <span>·</span> 4 kết thường <span>·</span> 3 kết ẩn</p>
+		<button id="help" class="plain" type="button" aria-haspopup="dialog">Cách chơi</button>
+	</footer>
+	<div id="status" role="status" class="sr-only"></div>
+	<noscript><p class="no-js">Bật JavaScript để chơi Lữ Quán Rìa Thực Tại.</p></noscript>
+
+	<dialog class="modal" id="modal" aria-labelledby="modal-title">
+		<div class="modal-inner">
+			<button id="close-modal" type="button" class="button ghost close" aria-label="Đóng cửa sổ">×</button>
+			<p id="modal-kicker" class="kicker"></p>
+			<h2 id="modal-title"></h2>
+			<div id="modal-content"></div>
+		</div>
+	</dialog>
+</body>
+</html>
