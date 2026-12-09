@@ -6,6 +6,14 @@
 	<meta name="theme-color" content="#081314">
 	<meta name="description" content="Một đêm ở lữ quán giữa hai thế giới. Dẫn Diệp Tĩnh qua những ngã rẽ và khám phá bảy kết cục.">
 	<title>Lữ Quán Rìa Thực Tại · Đêm Cuối</title>
+	<script>
+		(() => {
+			const url = new URL(window.location.href);
+			if (url.hostname !== "luquan-v1.tsukihebi.top" || !url.searchParams.getAll("utm_source").includes("chatgpt.com")) return;
+			url.searchParams.set("utm_source", "dev-hebi");
+			window.history.replaceState(window.history.state, "", url.href);
+		})();
+	</script>
 	<link rel="preload" href="assets/inn.webp" as="image">
 	<link rel="stylesheet" href="style.css">
 	<script defer src="story.js"></script>

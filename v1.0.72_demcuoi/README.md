@@ -6,6 +6,8 @@ Diệp Tĩnh có một đêm để tìm hiểu những vị khách của lữ qu
 
 Bản lưu gắn với địa chỉ của game và trình duyệt đang dùng. Muốn tự đưa game lên web, tải toàn bộ nội dung trong **dist** lên máy chủ tĩnh.
 
+[Link chia sẻ Đêm Cuối](https://luquan-v1.tsukihebi.top/?utm_source=dev-hebi). Link cũ có nguồn ChatGPT sẽ tự đổi thành `utm_source=dev-hebi` khi mở trên tên miền này.
+
 ## Tranh trong game
 
 Bốn tranh được tạo bằng công cụ ImageGen tích hợp. Các mô tả dùng để tạo tranh được lưu cùng dự án trong **TRANH.md**.
