@@ -5,6 +5,7 @@
 	const aftermath = globalThis.TuTienAftermath;
 	const clues = globalThis.TuTienClues;
 	const saves = globalThis.TuTienSave;
+	const artwork = globalThis.TuTienArtwork;
 	const $ = (id) => document.getElementById(id);
 	const modal = $("dialog");
 	const storageKey = "lu-quan-tu-tien-7-ngay";
@@ -117,11 +118,11 @@
 		return changes.join(" · ");
 	}
 
-	function setScene(title, place, artwork, lines, person = null) {
+	function setScene(title, place, art, lines, person = null) {
 		$("scene-title").textContent = title;
 		$("scene-place").textContent = place;
 		const image = $("scene-background");
-		const path = "assets/art/" + artwork + ".webp";
+		const path = artwork.source(art);
 		if (image.getAttribute("src") !== path) {
 			image.src = path;
 			if (!motion.matches) image.animate([{ opacity: 0.48 }, { opacity: 1 }], { duration: 430 });
@@ -131,7 +132,7 @@
 		$("speaker").hidden = !person;
 		$("scene-portrait").hidden = !person;
 		if (person) {
-			const portrait = "assets/art/" + person.image + ".webp";
+			const portrait = artwork.source(person.image);
 			$("speaker-image").src = portrait;
 			$("scene-portrait").src = portrait;
 			$("speaker-name").textContent = person.name;
@@ -254,7 +255,9 @@
 			: "Các phòng đang mở hoạt động vào trưa và chiều.";
 		$("floor-map").replaceChildren(...game.floors.map(([floor, rooms]) => {
 			const row = element("div", "", "floor");
-			row.append(element("strong", floor, "floor-name"));
+			const preview = button(floor, "floor-name", () => openArtwork(artwork.byFloor[floor], "Bản đồ lữ quán"));
+			preview.setAttribute("aria-label", "Xem tranh " + floor);
+			row.append(preview);
 			const cells = element("div", "", "floor-cells");
 			for (const [label, id] of rooms) {
 				const info = id && game.actionInfo(run, id);
@@ -298,7 +301,7 @@
 			const person = game.people[id];
 			const card = element("div", "", "guest");
 			const avatar = element("img");
-			avatar.src = "assets/art/" + person.image + ".webp";
+			avatar.src = artwork.source(person.image);
 			avatar.alt = "";
 			const label = element("div", "", "guest-label");
 			label.append(element("strong", person.name), element("small", game.status[current]));
@@ -346,7 +349,7 @@
 		const info = game.actionInfo(run, id);
 		showModal("Bản đồ lữ quán", info.room, (box) => {
 			const image = element("img", "", "dialog-art");
-			image.src = "assets/art/" + roomArt[id] + ".webp";
+			image.src = artwork.source(roomArt[id]);
 			image.alt = "";
 			box.append(image);
 			if (id === "meal") box.append(element("p", "Tủ thuốc · " + run.levels.medicine + " / 2 Tụ Khí Đan", "muted"));
@@ -449,6 +452,42 @@
 		box.append(list);
 	}
 
+	function openArtwork(item, kicker, back) {
+		showModal(kicker, item.title, (box) => {
+			const image = element("img", "", "art-full");
+			image.src = artwork.source(item.image);
+			image.alt = item.title;
+			box.append(image);
+			if (item.detail) box.append(element("p", item.detail));
+			const actions = element("div", "", "art-actions");
+			if (back) actions.append(button("Về Tập tranh", "quiet", back));
+			const fullSize = element("a", "Mở ảnh riêng", "quiet");
+			fullSize.href = image.src;
+			fullSize.target = "_blank";
+			fullSize.rel = "noopener";
+			actions.append(fullSize);
+			box.append(actions);
+		});
+	}
+
+	function renderArtwork(box) {
+		for (const { title, items } of artwork.groups(run)) {
+			const group = element("section", "", "art-section");
+			const tiles = element("div", "", "art-grid");
+			group.append(element("h3", title), tiles);
+			for (const item of items) {
+				const tile = button("", "art-tile", () => openArtwork(item, "Tập tranh", () => journal("art")));
+				const image = element("img");
+				image.src = artwork.source(item.image);
+				image.alt = "";
+				image.loading = "lazy";
+				tile.append(image, element("span", item.title));
+				tiles.append(tile);
+			}
+			box.append(group);
+		}
+	}
+
 	function journal(initial = "log") {
 		showModal("Sổ trực đêm", "Nhật ký", (box) => {
 			const nav = element("div", "", "journal-nav");
@@ -456,13 +495,15 @@
 			const tabs = {
 				log: button("Diễn biến", "quiet", () => showTab("log")),
 				clues: button("Manh mối", "quiet", () => showTab("clues")),
+				art: button("Tập tranh", "quiet", () => showTab("art")),
 			};
+			const views = { log: renderLog, clues: renderClues, art: renderArtwork };
 			function showTab(id) {
 				for (const [key, control] of Object.entries(tabs)) control.setAttribute("aria-pressed", String(key === id));
 				view.replaceChildren();
-				(id === "clues" ? renderClues : renderLog)(view);
+				views[id](view);
 			}
-			nav.append(tabs.log, tabs.clues);
+			nav.append(...Object.values(tabs));
 			box.append(nav, view);
 			showTab(initial);
 		});

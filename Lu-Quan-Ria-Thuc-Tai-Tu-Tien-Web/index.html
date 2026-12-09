@@ -12,6 +12,7 @@
 	<script defer src="src/game/aftermath.js"></script>
 	<script defer src="src/game/clues.js"></script>
 	<script defer src="src/game/save.js"></script>
+	<script defer src="src/ui/artwork.js"></script>
 	<script defer src="src/ui/app.js"></script>
 </head>
 <body>
@@ -77,7 +78,10 @@
 						<img src="assets/art/attendant.webp" alt="" width="54" height="54">
 						<div><p class="eyebrow">Phụ chưởng quầy</p><h2 id="character-title">Tiểu nhị</h2></div>
 					</div>
-					<h3 class="stats-title" id="stats-title">Chỉ số của bạn</h3>
+					<div class="stats-head">
+						<img src="assets/art/player.webp" alt="" width="38" height="38" loading="lazy">
+						<h3 class="stats-title" id="stats-title">Chỉ số của bạn</h3>
+					</div>
 					<dl class="stats" id="stats" aria-labelledby="stats-title"></dl>
 				</section>
 				<section class="panel" aria-labelledby="guest-title">

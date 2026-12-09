@@ -15,6 +15,8 @@ Giải nén toàn bộ ZIP vào một thư mục rồi mở **`index.html`** b�
 
 Bản đồ có năm tầng và bảy phòng tương tác được. Mục **Manh mối** trong **Nhật ký** giữ bằng chứng đã thu thập. **Sổ khách trọ** lưu hồ sơ khách đã gặp. Game có ba kết cục và hai tuyến nhân vật ẩn. Khép lại một lượt chơi để đọc hậu truyện của từng khách và xem gợi ý trong **Sổ kết cục**.
 
+Bấm tên tầng trên bản đồ để xem tranh. Trong **Nhật ký → Tập tranh**, bạn có thể xem các tầng, chân dung đã thấy và phác thảo thế giới. Chân dung NPC ẩn chỉ mở sau khi gặp họ trong lượt chơi hiện tại.
+
 ## Cấu trúc thư mục
 
 ```text
@@ -23,6 +25,7 @@ Lu-Quan-Ria-Thuc-Tai-Tu-Tien-Web/
 ├── README.md
 ├── assets/
 │   ├── art/           Tranh cảnh, chân dung và logo
+│   │   └── concepts/  Phác thảo nhân vật và giao diện
 │   └── fonts/         Phông Lora và giấy phép
 ├── src/
 │   ├── game/
@@ -31,7 +34,8 @@ Lu-Quan-Ria-Thuc-Tai-Tu-Tien-Web/
 │   │   ├── clues.js       Manh mối và gợi ý
 │   │   └── save.js        Đọc và chuyển đổi bản lưu
 │   └── ui/
-│       └── app.js         Giao diện, nút bấm và lưu tiến độ
+│       ├── app.js         Giao diện, nút bấm và lưu tiến độ
+│       └── artwork.js     Tranh bản đồ và điều kiện hiện chân dung
 ├── styles/
 │   └── game.css
 └── tests/
@@ -42,4 +46,4 @@ Lu-Quan-Ria-Thuc-Tai-Tu-Tien-Web/
 
 Chạy `node tests/verify.cjs` ở thư mục gốc để kiểm tra kết cục, cảnh hậu quả, các nhánh mới và bản lưu cũ. Để đưa game lên máy chủ tệp tĩnh, tải lên `index.html` cùng các thư mục `assets/`, `src/` và `styles/`.
 
-Tranh lữ quán và chân dung lấy từ tài sản Hebi cung cấp. Phông Lora đi kèm giấy phép trong `assets/fonts/lora-OFL.txt`.
+Tranh lữ quán, chân dung và phác thảo lấy từ tài sản Hebi cung cấp. Hai tệp PNG logo chữ giống hệt nhau dùng chung một ảnh trong game. Phông Lora đi kèm giấy phép trong `assets/fonts/lora-OFL.txt`.

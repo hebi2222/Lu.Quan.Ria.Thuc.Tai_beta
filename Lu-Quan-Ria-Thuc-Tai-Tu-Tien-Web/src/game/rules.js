@@ -93,11 +93,11 @@ globalThis.TuTien = (() => {
 		},
 	};
 	const floors = [
-		["Tầng 4", [["Phòng Thiên Tự"], ["Phòng bế quan"], ["Đài ngắm trăng"]]],
-		["Tầng 3", [["Phòng Địa Tự"], ["Phòng luyện đan"], ["Tàng thư các", "archive"]]],
-		["Tầng 2", [["Phòng Nhân Tự"], ["Phòng khách thường", "rooms"], ["Trà thất", "tea"]]],
-		["Tầng 1", [["Sảnh chính", "news"], ["Quầy rượu"], ["Bếp linh thiện", "meal"]]],
-		["Tầng hầm", [["Mật thất", "records"], ["Trận nhãn", "ward"], ["Cổng Rìa Thực Tại"]]],
+		["Tầng 4", [["Phòng Thiên Tự"], ["Phòng bế quan"], ["Đài ngắm trăng"]], "upper"],
+		["Tầng 3", [["Phòng Địa Tự"], ["Phòng luyện đan"], ["Tàng thư các", "archive"]], "archive"],
+		["Tầng 2", [["Phòng Nhân Tự"], ["Phòng khách thường", "rooms"], ["Trà thất", "tea"]], "guest"],
+		["Tầng 1", [["Sảnh chính", "news"], ["Quầy rượu"], ["Bếp linh thiện", "meal"]], "hall"],
+		["Tầng hầm", [["Mật thất", "records"], ["Trận nhãn", "ward"], ["Cổng Rìa Thực Tại"]], "ward"],
 	];
 
 	const nights = [
@@ -107,7 +107,7 @@ globalThis.TuTien = (() => {
 			lines: ["Liễu Như Yên đặt kiếm lên bàn trước khi xin một chén nước. Vết mực trên thư truy nã còn mới hơn vết bùn ở gấu áo nàng.", "“Người ký lệnh đang chiếm chỗ của ta. Chưởng quầy cho ta ở đến sáng, ta sẽ chỉ cho ngươi chữ ký nào bị làm giả.”"],
 			options: [
 				{ label: "Cho nàng dưỡng thương", effect: { gold: -2, karma: 2 }, guests: { lien: "protected" }, report: "Liễu Như Yên ở lại và hứa trấn cửa khi kiếm phái tìm đến." },
-				{ label: "Đối chiếu dấu lệnh rồi mời nàng làm hộ vệ", need: (s) => s.flags.includes("notice"), locked: "Cần đọc tin giang hồ ở Sảnh chính.", effect: { karma: 2, reputation: 1 }, guests: { lien: "guard" }, report: "Liễu Như Yên chỉ ra dấu giả và nhận lời làm hộ vệ." },
+				{ label: "Đối chiếu dấu lệnh rồi mời nàng làm hộ vệ", need: (s) => s.flags.includes("notice"), locked: "Cần lưu bản sao lệnh truy nã ở Sảnh chính.", effect: { karma: 2, reputation: 1 }, guests: { lien: "guard" }, report: "Liễu Như Yên chỉ ra dấu giả và nhận lời làm hộ vệ." },
 				{ label: "Báo vị trí cho người treo thưởng", effect: { gold: 6, demon: 2, karma: -2 }, faction: { order: 2 }, guests: { lien: "left" }, report: "Người đưa tin để lại sáu linh thạch. Phòng Liễu Như Yên sáng đèn tới rạng đông rồi tắt." },
 			],
 		},
