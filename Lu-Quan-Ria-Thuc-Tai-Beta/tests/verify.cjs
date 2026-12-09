@@ -7,10 +7,12 @@ require(path.join(root, "src/game/rules.js"));
 require(path.join(root, "src/game/aftermath.js"));
 require(path.join(root, "src/game/clues.js"));
 require(path.join(root, "src/game/save.js"));
+require(path.join(root, "src/ui/artwork.js"));
 const game = globalThis.TuTien;
 const story = globalThis.TuTienAftermath;
 const clues = globalThis.TuTienClues;
 const saves = globalThis.TuTienSave;
+const artwork = globalThis.TuTienArtwork;
 const replayOld = (commands, legacyMinh = false) => game.replay(commands, {
 	legacyMinh, legacyDawn: true, legacyNewsThrough: commands.length,
 });
@@ -154,9 +156,27 @@ for (const run of allScenes) {
 }
 assert.equal(sceneCount, 33);
 
-for (const image of ["lobby", "hall", "guest", "ward", "archive", "hebi", ...Object.values(game.people).map((person) => person.image)]) {
-	assert.ok(fs.statSync(path.join(root, "assets/art", image + ".webp")).size > 0);
+const gallery = (run) => artwork.groups(run).flatMap(({ items }) => items);
+const imagesInGallery = (run) => gallery(run).map(({ image }) => image);
+for (const run of [start, ordinaryFourth, { ...secretFourth, phase: "prepare" }, neutral]) {
+	assert.doesNotMatch(JSON.stringify(gallery(run)), /Minh Hiếu|Hebi|minh-study/);
 }
+assert.ok(imagesInGallery(secretFourth).includes("minh"));
+assert.ok(imagesInGallery(secretFourth).includes("concepts/minh-study"));
+assert.ok(!imagesInGallery(secretFourth).includes("hebi"));
+assert.ok(!imagesInGallery({ ...sixthNight, phase: "prepare" }).includes("hebi"));
+assert.ok(imagesInGallery(sixthNight).includes("hebi"));
+assert.ok(imagesInGallery(game.step(secretFourth, "choose:1")).includes("minh"));
+assert.ok(imagesInGallery(game.step(sixthNight, "choose:1")).includes("hebi"));
+assert.equal(artwork.byFloor["Tầng 4"].image, "upper");
+const allArt = new Set([start, heaven, sixthNight].flatMap(imagesInGallery));
+const artDir = path.join(root, "assets/art");
+const artFiles = fs.readdirSync(artDir, { recursive: true })
+	.filter((file) => file.endsWith(".webp"))
+	.map((file) => "assets/art/" + file.replaceAll(path.sep, "/"));
+assert.equal(allArt.size, 22);
+assert.deepEqual(new Set(artFiles), new Set(Array.from(allArt, artwork.source)));
+for (const image of allArt) assert.ok(fs.statSync(path.join(root, artwork.source(image))).size > 0);
 
 const newsOnly = game.replay(["prepare", "action:news"]);
 assert.equal(newsOnly.stats.reputation, 1);
@@ -222,4 +242,4 @@ for (const version of [1, 3]) {
 const lastHints = clues.missedAtEnding(neutral);
 assert.deepEqual(saves.decode(saves.encode(start, { discoveries: ["keeper"], lastHints, legacyNewsThrough: 0 })).lastHints, lastHints);
 
-console.log("PASS: 3 endings, 33 aftermath scenes, hidden routes, new room choices, ward upgrades, guest farewells, clues, and save versions 1–4.");
+console.log("PASS: 3 endings, 33 aftermath scenes, hidden routes and artwork, 22 images, room choices, clues, and save versions 1–4.");
