@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="vi">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="theme-color" content="#111718">
+	<meta name="description" content="Cùng Tiểu nhị trông coi lữ quán ngoài Tam Giới trong bảy ngày khi chưởng quầy vắng mặt.">
+	<title>Lữ Quán Rìa Thực Tại · Tu Tiên</title>
+	<link rel="preload" href="assets/art/lobby.webp" as="image">
+	<link rel="stylesheet" href="styles/game.css">
+	<script defer src="src/game/rules.js"></script>
+	<script defer src="src/game/aftermath.js"></script>
+	<script defer src="src/game/clues.js"></script>
+	<script defer src="src/game/save.js"></script>
+	<script defer src="src/ui/app.js"></script>
+</head>
+<body>
+	<a class="skip" href="#main">Đến màn hình chơi</a>
+	<header class="site-header">
+		<div class="header-inner">
+			<div class="brand">
+				<img class="brand-logo" src="assets/art/brand-logo.webp" alt="Lữ Quán Rìa Thực Tại" width="912" height="304">
+			</div>
+			<nav aria-label="Công cụ game">
+				<button type="button" class="quiet" id="open-log">Nhật ký</button>
+				<button type="button" class="quiet" id="open-endings">Kết cục <span id="ending-count">0/3</span></button>
+				<button type="button" class="quiet" id="open-help" aria-label="Cách chơi">Cách chơi</button>
+			</nav>
+		</div>
+	</header>
+
+	<main class="workspace" id="main">
+		<div class="daybar">
+			<div class="day-current"><strong id="day-number"></strong><progress id="day-progress" aria-label="Tiến độ bảy ngày" max="7" value="1"></progress></div>
+			<ol id="phases" aria-label="Buổi trong ngày"></ol>
+			<p id="save-status" role="status"></p>
+		</div>
+		<div class="layout">
+			<div class="main-column">
+				<section class="scene" aria-labelledby="scene-title">
+					<div class="scene-art">
+						<img id="scene-background" src="assets/art/lobby.webp" alt="" fetchpriority="high">
+						<img id="scene-portrait" class="scene-portrait" alt="" hidden>
+						<div class="scene-heading">
+							<p id="scene-place" class="eyebrow"></p>
+							<h1 id="scene-title" tabindex="-1"></h1>
+						</div>
+					</div>
+					<div class="scene-content">
+						<div class="speaker" id="speaker" hidden>
+							<img id="speaker-image" src="assets/art/lien.webp" alt="" loading="lazy">
+							<div><strong id="speaker-name"></strong><p id="speaker-title"></p></div>
+						</div>
+						<div class="scene-text" id="scene-text"></div>
+						<section class="case-file" id="scene-file" aria-labelledby="case-title" hidden></section>
+						<div class="daily-tools" id="daily-tools" hidden>
+							<dl class="quick-stats">
+								<div><dt>Linh thạch</dt><dd id="quick-gold"></dd></div>
+								<div id="quick-remaining"><dt>Lượt còn lại</dt><dd id="quick-moves"></dd></div>
+							</dl>
+							<button class="quiet" id="open-clues" type="button">Manh mối</button>
+						</div>
+						<div class="scene-actions" id="scene-actions"></div>
+					</div>
+				</section>
+				<section class="panel floor-panel" id="floor-panel" aria-labelledby="floor-title">
+					<div class="panel-heading">
+						<div><h2 id="floor-title">Mặt cắt lữ quán</h2><p id="floor-hint"></p></div>
+						<span class="counter" id="action-count"></span>
+					</div>
+					<div class="floor-map" id="floor-map"></div>
+				</section>
+			</div>
+			<aside class="sidebar" aria-label="Thông tin lữ quán">
+				<section class="panel character" aria-labelledby="character-title">
+					<div class="character-head">
+						<img src="assets/art/attendant.webp" alt="" width="54" height="54">
+						<div><p class="eyebrow">Phụ chưởng quầy</p><h2 id="character-title">Tiểu nhị</h2></div>
+					</div>
+					<h3 class="stats-title" id="stats-title">Chỉ số của bạn</h3>
+					<dl class="stats" id="stats" aria-labelledby="stats-title"></dl>
+				</section>
+				<section class="panel" aria-labelledby="guest-title">
+					<div class="panel-heading"><h2 id="guest-title">Sổ khách trọ</h2><span class="counter" id="guest-count"></span></div>
+					<div id="guests"></div>
+				</section>
+				<section class="panel" aria-labelledby="faction-title">
+					<div class="panel-heading"><h2 id="faction-title">Các phe</h2></div>
+					<dl class="factions" id="factions"></dl>
+				</section>
+			</aside>
+		</div>
+	</main>
+	<footer class="footer"><span>Lữ Quán Rìa Thực Tại · Tu Tiên</span><span>Thử chơi 7 ngày</span></footer>
+	<div id="announcement" class="sr-only" role="status"></div>
+	<noscript>Bật JavaScript để chơi game.</noscript>
+
+	<dialog id="dialog" aria-labelledby="dialog-title">
+		<div class="dialog-sheet">
+			<button class="quiet dialog-close" type="button" id="close-dialog" aria-label="Đóng">×</button>
+			<p class="eyebrow" id="dialog-kicker"></p>
+			<h2 id="dialog-title"></h2>
+			<div id="dialog-content"></div>
+		</div>
+	</dialog>
+</body>
+</html>
